@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@layer base {
+
+  /* ── Light mode (default :root) ── */
+  :root {
+    --bg:      #FAF9F6;
+    --surface: #FFFFFF;
+    --border:  #E5E3DD;
+    --border-hover: #CCCAC4;
+    --ink:     #141413;
+    --ink2:    #575551;
+    --ink3:    #9A9690;
+    --accent:  #C84634;
+    --accent-bg: rgba(200,70,52,0.08);
+    --nav-bg:  rgba(250,249,246,0.88);
+    --shadow:  0 1px 3px rgba(0,0,0,0.08);
+    --scrollbar-thumb: #CCCAC4;
+  }
+
+  /* ── Dark mode ── */
+  .dark {
+    --bg:      #0F0F0F;
+    --surface: #171717;
+    --border:  #262626;
+    --border-hover: #333333;
+    --ink:     #F4F3EF;
+    --ink2:    #9CA3AF;
+    --ink3:    #4B5563;
+    --accent:  #E05A47;
+    --accent-bg: rgba(224,90,71,0.08);
+    --nav-bg:  rgba(15,15,15,0.90);
+    --shadow:  none;
+    --scrollbar-thumb: #333333;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: auto;
+    background: var(--bg);
+    color: var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  body {
+    font-family: 'Geist', system-ui, sans-serif;
+    background: var(--bg);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.2s;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  h1 { letter-spacing: -0.03em; }
+  h2 { letter-spacing: -0.02em; }
+  h3 { letter-spacing: -0.01em; }
+
+  p, li, span, a, button { line-height: 1.6; }
+
+  ::selection { background: var(--accent-bg); }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+}
+
+/* ── Metadata typography ── */
+.font-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Cursor dot ── */
+.cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+/* ── Noise overlay ── */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ── Clip mask for text reveal ── */
+.clip-reveal {
+  overflow: hidden;
+  display: inline-block;
+}
+
+/* ── Spotlight card ── */
+.spotlight-card {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--accent-bg), transparent 65%);
+  z-index: 0;
+  pointer-events: none;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card:hover { border-color: var(--border-hover); }
+
+/* ── Stacking cards ── */
+.stack-card {
+  position: sticky;
+  top: 80px;
+}
