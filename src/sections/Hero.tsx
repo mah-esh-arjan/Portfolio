@@ -5,7 +5,22 @@ export default function Hero() {
   return (
     <section className="hero py-20 md:py-28">
       <p className="meta mb-4">{personal.tagline}</p>
-      <h1 className="text-5xl md:text-7xl mb-3">{personal.name}</h1>
+      <h1 className="hero-name text-5xl md:text-7xl mb-3" aria-label={personal.name}>
+        {personal.name.split(' ').map((word, w, words) => {
+          const offset = words.slice(0, w).join('').length
+          return (
+            <span key={word} aria-hidden="true">
+              <span className="inline-block">
+                {[...word].map((letter, i) => (
+                  <span key={i} className="letter" style={{ '--i': offset + i } as React.CSSProperties}>
+                    {letter}
+                  </span>
+                ))}
+              </span>{' '}
+            </span>
+          )
+        })}
+      </h1>
       <p className="font-heading font-semibold text-xl md:text-2xl muted mb-6">{personal.title}</p>
       <p className="muted mb-8">{personal.summary}</p>
       <div className="flex flex-wrap gap-2 sm:gap-3">

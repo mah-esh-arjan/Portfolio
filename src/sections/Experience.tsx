@@ -1,50 +1,62 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll } from 'framer-motion'
 import Section from '../components/Section'
 import SkillIcon from '../components/SkillIcon'
 import { experiences } from '../data/portfolio'
 
-const VISIBLE = 4
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-function Highlights({ items }: { items: string[] }) {
-  return (
-    <ul className="list-disc pl-5 space-y-1 pb-1 muted marker:text-[var(--accent-primary)]">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  )
+// "Jul 2025 – Present" -> "1 yr 6 mos", counting both the first and last month
+function duration(period: string) {
+  const [start, end] = period.split(' – ').map((part) => {
+    if (part === 'Present') {
+      const now = new Date()
+      return now.getFullYear() * 12 + now.getMonth()
+    }
+    const [month, year] = part.split(' ')
+    return Number(year) * 12 + MONTHS.indexOf(month)
+  })
+  const total = end - start + 1
+  const years = Math.floor(total / 12)
+  const months = total % 12
+  return [years && `${years} yr${years > 1 ? 's' : ''}`, months && `${months} mo${months > 1 ? 's' : ''}`]
+    .filter(Boolean)
+    .join(' ')
 }
 
 function Role({ exp }: { exp: (typeof experiences)[number] }) {
-  const [open, setOpen] = useState(false)
   const current = exp.period.endsWith('Present')
-  const rest = exp.highlights.slice(VISIBLE)
 
   return (
     <li className="relative pl-8 sm:pl-10 max-w-none">
       <span className={`timeline-dot ${current ? 'timeline-dot-current' : ''}`} aria-hidden="true" />
       <article className="card">
-        <p className="meta mb-2">
-          {exp.period}
-          {current && <span className="ml-3" style={{ color: 'var(--text-primary)' }}>Current</span>}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3">
+          <p className="meta !text-sm !text-[var(--text-primary)] flex items-center gap-2">
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="var(--accent-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2zM3 10h18M8 3v4M16 3v4" />
+            </svg>
+            {exp.period}
+          </p>
+          <span className="meta">{duration(exp.period)}</span>
+          {current && <span className="tag !text-[var(--text-primary)]">Current</span>}
+        </div>
         <h3 className="text-xl">{exp.role}</h3>
         <p className="muted mb-4">{exp.company}</p>
 
-        <Highlights items={exp.highlights.slice(0, VISIBLE)} />
-        {rest.length > 0 && (
-          <>
-            <div className={`collapse ${open ? 'collapse-open' : ''}`} inert={!open}>
-              <div>
-                <Highlights items={rest} />
-              </div>
+        {exp.summary && <p className="mb-4">{exp.summary}</p>}
+        <div className="flex flex-col gap-4">
+          {exp.groups.map((group) => (
+            <div key={group.title ?? 'all'}>
+              {group.title && <h4 className="font-heading font-semibold mb-1">{group.title}</h4>}
+              <ul className="list-disc pl-5 space-y-1 muted marker:text-[var(--accent-primary)]">
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
-            <button type="button" className="link text-sm mt-2" aria-expanded={open} onClick={() => setOpen(!open)}>
-              {open ? 'Show less' : `Show ${rest.length} more`}
-            </button>
-          </>
-        )}
+          ))}
+        </div>
 
         <ul className="flex flex-wrap gap-2 mt-5" aria-label="Tools used">
           {exp.stack.map((name) => (

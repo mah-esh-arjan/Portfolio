@@ -5,19 +5,22 @@ export default function Projects() {
   return (
     <Section id="projects" title="Selected work">
       <div className="grid gap-4 md:grid-cols-2">
-        {projects.map((project) => (
-          <article key={project.title} className="card flex flex-col">
-            <p className="meta mb-2">{project.period}</p>
-            <h3 className="text-xl mb-1">{project.title}</h3>
-            <p className="text-sm muted mb-4">{project.context}</p>
-            <p className="muted mb-5">{project.desc}</p>
-            <ul className="flex flex-wrap gap-2 mt-auto">
-              {project.tags.map((tag) => (
-                <li key={tag} className="tag">{tag}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
+        {projects.map((project) => {
+          const Card = project.url ? 'a' : 'div'
+          const link = project.url
+            ? { href: project.url, target: '_blank', rel: 'noopener noreferrer' }
+            : { tabIndex: 0 }
+
+          return (
+            <Card key={project.name} {...link} className="card site flex flex-col">
+              <p className="meta mb-2">{project.kind}</p>
+              <h3 className="text-xl mb-3">{project.name}{project.url && ' ↗'}</h3>
+              <p className="muted mb-5">{project.desc}</p>
+              <p className="meta mt-auto">{project.url ? new URL(project.url).hostname : project.note}</p>
+              <img src={project.image} alt="" loading="lazy" className="site-preview" />
+            </Card>
+          )
+        })}
       </div>
     </Section>
   )

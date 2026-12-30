@@ -12,23 +12,45 @@ export const personal = {
     'Full stack developer with nearly 3 years of experience building web applications with React, TypeScript, Laravel and Java. I currently build fintech dashboards, with a focus on forms, data-heavy tables, authentication and multilingual RTL interfaces.',
 }
 
-export const experiences = [
+export const experiences: {
+  company: string
+  role: string
+  period: string
+  stack: string[]
+  summary?: string
+  groups: { title?: string; items: string[] }[]
+}[] = [
   {
     company: 'First Fintech Corporation',
     role: 'Full Stack Developer',
     period: 'Jul 2025 – Present',
     stack: ['React', 'TypeScript', 'Java', 'Laravel', 'TanStack Query', 'Docker'],
-    highlights: [
-      'Joined as a Laravel developer; now work mainly on the React frontend, with Java for CRUD APIs.',
-      'Built server-paginated tables with TanStack Table, including search and filtering.',
-      'Implemented TOTP (Google Authenticator) and OTP login flows together with the backend team.',
-      'Improved performance using code splitting, lazy loading, debouncing, throttling and database indexing.',
-      'Built Arabic RTL layouts, dark theme, breadcrumbs and configuration-based translation.',
-      'Managed API data fetching, caching and query invalidation with TanStack Query.',
-      'Built forms with complex validation using React Hook Form and Zod.',
-      'Built Laravel Blade screens with AJAX validation and Grid.js server-side search and pagination.',
-      'Work in a monorepo; write tests that run in the Jenkins CI/CD pipeline.',
-      'Gained hands-on exposure to Dockerfiles, Docker Compose, Nginx and serving images through a CDN.',
+    summary: 'Joined as a Laravel developer; now work mainly on the React frontend, with Java for CRUD APIs.',
+    groups: [
+      {
+        title: 'Frontend',
+        items: [
+          'Built server-paginated tables with TanStack Table, including search and filtering.',
+          'Managed API data fetching, caching and query invalidation with TanStack Query.',
+          'Built forms with complex validation using React Hook Form and Zod.',
+          'Built Arabic RTL layouts, dark theme, breadcrumbs and configuration-based translation.',
+          'Built Laravel Blade screens with AJAX validation and Grid.js server-side search and pagination.',
+        ],
+      },
+      {
+        title: 'Security and performance',
+        items: [
+          'Implemented TOTP (Google Authenticator) and OTP login flows together with the backend team.',
+          'Improved performance using code splitting, lazy loading, debouncing, throttling and database indexing.',
+        ],
+      },
+      {
+        title: 'Testing and delivery',
+        items: [
+          'Work in a monorepo; write tests that run in the Jenkins CI/CD pipeline.',
+          'Gained hands-on exposure to Dockerfiles, Docker Compose, Nginx and serving images through a CDN.',
+        ],
+      },
     ],
   },
   {
@@ -36,11 +58,27 @@ export const experiences = [
     role: 'Full Stack Developer',
     period: 'Feb 2024 – May 2025',
     stack: ['Docker', 'Jenkins CI/CD'],
-    highlights: [
-      'Built MVPs from Figma prototypes and client specifications, and maintained existing codebases.',
-      'Integrated the eSewa and Khalti payment gateways.',
-      'Built a shopping cart with persistent state, and SMTP (Gmail) email delivery for forms.',
-      'Helped the DevOps team create Docker images and YAML files for Jenkins CI/CD.',
+    summary: 'Built client websites, admin panels and MVPs, many of them for restaurant and travel businesses.',
+    groups: [
+      {
+        title: 'Client websites',
+        items: [
+          'Built static landing pages for restaurant and travel clients.',
+          'Built MVPs from Figma prototypes and client specifications, and maintained existing codebases.',
+        ],
+      },
+      {
+        title: 'Admin panels and features',
+        items: [
+          'Built admin panels.',
+          'Integrated the eSewa and Khalti payment gateways.',
+          'Built a shopping cart with persistent state, and SMTP (Gmail) email delivery for forms.',
+        ],
+      },
+      {
+        title: 'Delivery',
+        items: ['Helped the DevOps team create Docker images and YAML files for Jenkins CI/CD.'],
+      },
     ],
   },
   {
@@ -48,28 +86,31 @@ export const experiences = [
     role: 'Intern',
     period: 'Apr 2023 – Jul 2023',
     stack: ['Bootstrap', 'Tailwind CSS', 'jQuery', 'Postman'],
-    highlights: [
-      'Built responsive pages with media queries, Bootstrap and Tailwind CSS.',
-      'Created MVC-pattern APIs and connected them to the frontend with AJAX/jQuery, testing with Postman.',
+    groups: [
+      {
+        items: [
+          'Built responsive pages with media queries, Bootstrap and Tailwind CSS.',
+          'Created MVC-pattern APIs and connected them to the frontend with AJAX/jQuery, testing with Postman.',
+        ],
+      },
     ],
   },
 ]
 
-export const projects = [
-  {
-    title: 'Fintech dashboards',
-    context: 'First Fintech Corporation',
-    period: '2025 – Present',
-    desc: 'Dashboards with Arabic RTL layouts, server-paginated tables, validated forms and TOTP/OTP login.',
-    tags: ['React', 'TypeScript', 'TanStack', 'Java'],
-  },
-  {
-    title: 'Client MVPs and payments',
-    context: 'Trioplus Technology',
-    period: '2024 – 2025',
-    desc: 'MVPs built from Figma prototypes, with eSewa and Khalti payments, a persistent cart and email delivery.',
-    tags: ['eSewa', 'Khalti', 'SMTP', 'Docker'],
-  },
+export const projects: {
+  name: string
+  kind: string
+  desc: string
+  image: string
+  url?: string
+  note?: string
+}[] = [
+  { name: 'Hakka Fresh', desc: 'Restaurant website with a menu, gallery and online ordering.', kind: 'Restaurant', url: 'https://hakkafresh.ca', image: '/work/hakkafresh.jpg' },
+  { name: 'Black Eye Journeys', desc: 'Travel agency website covering tours, ticketing and visas.', kind: 'Travel agency', url: 'https://blackeyetravel.com/', image: '/work/blackeye.jpg' },
+  { name: 'Digo Urja Bikas', desc: 'Company website with projects, a gallery and public notices.', kind: 'Hydropower', url: 'https://digourja.com.np/', image: '/work/digourja.jpg' },
+  { name: 'Trioplus', desc: 'Company website presenting services, portfolio and team.', kind: 'IT services', url: 'https://trioplustechnology.com/', image: '/work/trioplus.jpg' },
+  { name: 'Fintech dashboard', kind: 'Fintech', desc: 'Admin dashboard with Arabic RTL layouts, server-paginated tables, validated forms and TOTP/OTP login.', note: 'First Fintech Corporation', image: '/work/FintechDashboard.png' },
+  { name: 'Education consultancy', kind: 'Study abroad', desc: 'Consultancy website covering destinations, universities, courses and test preparation.', note: 'Work in progress', image: '/work/consultancy.png' },
 ]
 
 export const skills = {
