@@ -1,108 +1,83 @@
 export const personal = {
   name: 'Mahesh Maharjan',
   title: 'Full Stack Developer',
-  tagline: 'React · TypeScript · Laravel',
-  location: 'Kathmandu, Balaju',
+  tagline: 'React · TypeScript · Java · Laravel',
+  location: 'Balaju, Kathmandu',
   phone: '9808023621',
   email: 'mah.dot98@gmail.com',
+  github: 'https://github.com/mah-esh-arjan',
   summary:
-    'Passionate Web Developer skilled in React, TypeScript, and Laravel, creating fast, reliable, and user-friendly digital experiences. Blends strong technical depth with a practical approach to building APIs, dashboards, and full web platforms.',
+    'Full stack developer with nearly 3 years of experience building web applications with React, TypeScript, Laravel and Java. I currently build fintech dashboards, with a focus on forms, data-heavy tables, authentication and multilingual RTL interfaces.',
 }
 
-// accent = #E05A47  muted = #9CA3AF  dim = #4B5563
 export const experiences = [
   {
-    id: 1,
     company: 'First Fintech Corporation',
-    role: 'Frontend Developer',
+    role: 'Full Stack Developer',
     period: 'Jul 2025 – Present',
-    color: '#E05A47',
     highlights: [
-      'Developed Arabic RTL layout, dark theme, breadcrumbs, and config-based translation; form validation on Blade files with AJAX.',
-      'Built server-side data handling with search, pagination, and filtering using Grid.js.',
-      'Used TanStack React Query for API data fetching, caching, and query invalidation.',
-      'Built forms with React Hook Form + Zod for complex controlled validation.',
-      'Rendered and managed tabular data using TanStack Table with server-side pagination.',
-      'Implemented TOTP (Google Authenticator) and OTP with backend authorization for login.',
-      'Used code splitting and lazy loading for chunk-based optimization.',
-      'Applied debounce, throttle, indexing, and lazy loading relation optimizations.',
+      'Joined as a Laravel developer; now work mainly on the React frontend, with Java for CRUD APIs.',
+      'Built Arabic RTL layouts, dark theme, breadcrumbs and configuration-based translation.',
+      'Built server-paginated tables with TanStack Table, including search and filtering.',
+      'Managed API data fetching, caching and query invalidation with TanStack Query.',
+      'Built forms with complex validation using React Hook Form and Zod.',
+      'Implemented TOTP (Google Authenticator) and OTP login flows together with the backend team.',
+      'Improved performance using code splitting, lazy loading, debouncing, throttling and database indexing.',
+      'Built Laravel Blade screens with AJAX validation and Grid.js server-side search and pagination.',
+      'Work in a monorepo; write tests that run in the Jenkins CI/CD pipeline.',
+      'Gained hands-on exposure to Dockerfiles, Docker Compose, Nginx and serving images through a CDN.',
     ],
   },
   {
-    id: 2,
     company: 'Trioplus Technology Pvt. Ltd',
     role: 'Full Stack Developer',
     period: 'Feb 2024 – May 2025',
-    color: '#9CA3AF',
     highlights: [
-      'Maintained and updated existing codebases.',
-      'Created MVPs aligned with Figma prototypes and client specs.',
-      'Integrated third-party payment systems: eSewa and Khalti.',
-      'Implemented Gmail-based SMTP email delivery for forms.',
-      'Built a Cart System with persistent storage via State management.',
-      'Assisted in creating Docker images and YAML files for Jenkins CI/CD coordinated with DevOps.',
+      'Built MVPs from Figma prototypes and client specifications, and maintained existing codebases.',
+      'Integrated the eSewa and Khalti payment gateways.',
+      'Built a shopping cart with persistent state, and SMTP (Gmail) email delivery for forms.',
+      'Helped the DevOps team create Docker images and YAML files for Jenkins CI/CD.',
     ],
   },
   {
-    id: 3,
     company: 'Trioplus Technology Pvt. Ltd',
     role: 'Intern',
     period: 'Apr 2023 – Jul 2023',
-    color: '#4B5563',
     highlights: [
-      'Applied media queries, Bootstrap, and Tailwind for site responsiveness.',
-      'Developed front-end API calls with AJAX/jQuery validated via Postman.',
-      'Created APIs following the MVC pattern.',
+      'Built responsive pages with media queries, Bootstrap and Tailwind CSS.',
+      'Created MVC-pattern APIs and connected them to the frontend with AJAX/jQuery, testing with Postman.',
     ],
+  },
+]
+
+export const projects = [
+  {
+    title: 'Fintech dashboards',
+    context: 'First Fintech Corporation',
+    period: '2025 – Present',
+    desc: 'Dashboards with Arabic RTL layouts, server-paginated tables, validated forms and TOTP/OTP login.',
+    tags: ['React', 'TypeScript', 'TanStack', 'Java'],
+  },
+  {
+    title: 'Client MVPs and payments',
+    context: 'Trioplus Technology',
+    period: '2024 – 2025',
+    desc: 'MVPs built from Figma prototypes, with eSewa and Khalti payments, a persistent cart and email delivery.',
+    tags: ['eSewa', 'Khalti', 'SMTP', 'Docker'],
   },
 ]
 
 export const skills = {
-  Frontend: ['React', 'TypeScript', 'TanStack Query', 'TanStack Table', 'React Hook Form', 'Zod', 'Redux', 'Tailwind CSS', 'Grid.js', 'React Router'],
-  Backend: ['Laravel', 'Node.js', 'Express.js', 'REST API', 'JWT', 'Bcrypt', 'SMTP'],
-  Database: ['MySQL', 'RDBMS'],
-  DevOps: ['Docker', 'Jenkins CI/CD', 'GitHub', 'Bitbucket'],
-  Tools: ['Postman', 'Swagger', 'Figma', 'Browser DevTools'],
-  Patterns: ['MVC', 'CSR', 'SSR', 'CRUD', 'Auth Middleware', 'Throttling'],
+  Languages: ['TypeScript', 'JavaScript', 'PHP', 'Java', 'SQL'],
+  Frontend: ['React', 'React Router', 'Redux', 'TanStack Query', 'TanStack Table', 'React Hook Form', 'Zod', 'Tailwind CSS', 'Bootstrap', 'jQuery'],
+  Backend: ['Laravel', 'Spring Boot', 'Node.js', 'Express.js', 'REST APIs', 'JWT', 'MySQL'],
+  'DevOps and tools': ['Docker', 'Docker Compose', 'Nginx', 'Jenkins CI/CD', 'CDN', 'Git', 'GitHub', 'Bitbucket', 'Postman', 'Swagger'],
 }
 
-export const projects = [
-  {
-    id: 1,
-    title: 'Fintech Dashboard',
-    desc: 'Arabic RTL-ready fintech platform with dark mode, TanStack Table for server-side pagination, React Query for caching, and TOTP/OTP authentication.',
-    tags: ['React', 'TanStack', 'Laravel', 'RTL'],
-    color: '#E05A47',
-    year: '2025',
-  },
-  {
-    id: 2,
-    title: 'E-Commerce Platform',
-    desc: 'Full-stack MVP aligned with Figma designs, eSewa & Khalti payment integration, persistent cart with state management, and Docker-based CI/CD pipeline.',
-    tags: ['React', 'Laravel', 'Docker', 'eSewa'],
-    color: '#9CA3AF',
-    year: '2024',
-  },
-  {
-    id: 3,
-    title: 'Form Validation Engine',
-    desc: 'React Hook Form + Zod-powered complex form system with controlled inputs, multi-step validation, and server-side error binding.',
-    tags: ['React', 'Zod', 'TypeScript'],
-    color: '#E05A47',
-    year: '2024',
-  },
-  {
-    id: 4,
-    title: 'API Gateway (MVC)',
-    desc: 'RESTful API built on Laravel following MVC architecture with JWT auth, middleware throttling, AJAX/jQuery front-end client, and Postman docs.',
-    tags: ['Laravel', 'JWT', 'REST API', 'jQuery'],
-    color: '#9CA3AF',
-    year: '2023',
-  },
-]
+export const learning = ['Microservices', 'k3s and Ingress', 'OpenFeign', 'Apache Kafka', 'Asynchronous communication']
 
 export const education = {
-  school: 'Softwarica (Coventry University), Maitidevi',
-  degree: 'Bachelor in Hons Computing',
+  school: 'Softwarica College (Coventry University)',
+  degree: 'BSc (Hons) Computing',
   period: 'Sep 2020 – Nov 2023',
 }

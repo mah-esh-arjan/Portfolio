@@ -1,31 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mahesh Maharjan — Full Stack Developer</title>
-    <meta name="description" content="Portfolio of Mahesh Maharjan — React, TypeScript & Laravel developer based in Kathmandu." />
+    <meta name="description" content="Portfolio of Mahesh Maharjan, a full stack developer in Kathmandu working with React, TypeScript, Java and Laravel." />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
       rel="stylesheet"
     />
 
     <!-- Blocking theme init — prevents flash of wrong theme -->
     <script>
-      (function () {
-        var stored = localStorage.getItem('theme');
-        // Default to dark if no preference stored
-        if (stored === 'light') {
-          document.documentElement.classList.remove('dark');
-        } else {
-          document.documentElement.classList.add('dark');
-        }
-      })();
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
     </script>
   </head>
   <body>

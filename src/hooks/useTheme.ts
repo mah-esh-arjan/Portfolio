@@ -3,21 +3,13 @@ import { useEffect, useState } from 'react'
 export type Theme = 'dark' | 'light'
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    // Read what the inline script already applied so React state matches DOM
-    if (typeof document !== 'undefined') {
-      return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
-    }
-    return 'dark'
-  })
+  // The inline script in index.html has already applied the stored theme
+  const [theme, setTheme] = useState<Theme>(() =>
+    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
+  )
 
   useEffect(() => {
-    const root = document.documentElement
-    if (theme === 'dark') {
-      root.classList.add('dark')
-    } else {
-      root.classList.remove('dark')
-    }
+    document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
   }, [theme])
 
