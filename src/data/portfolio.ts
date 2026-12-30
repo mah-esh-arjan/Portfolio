@@ -6,6 +6,8 @@ export const personal = {
   phone: '9808023621',
   email: 'mah.dot98@gmail.com',
   github: 'https://github.com/mah-esh-arjan',
+  linkedin: 'https://www.linkedin.com/in/mahesh-maharjan-a8b0a6267/',
+  cv: '/Mahesh_Maharjan_CV.pdf',
   summary:
     'Full stack developer with nearly 3 years of experience building web applications with React, TypeScript, Laravel and Java. I currently build fintech dashboards, with a focus on forms, data-heavy tables, authentication and multilingual RTL interfaces.',
 }
@@ -15,14 +17,15 @@ export const experiences = [
     company: 'First Fintech Corporation',
     role: 'Full Stack Developer',
     period: 'Jul 2025 – Present',
+    stack: ['React', 'TypeScript', 'Java', 'Laravel', 'TanStack Query', 'Docker'],
     highlights: [
       'Joined as a Laravel developer; now work mainly on the React frontend, with Java for CRUD APIs.',
-      'Built Arabic RTL layouts, dark theme, breadcrumbs and configuration-based translation.',
       'Built server-paginated tables with TanStack Table, including search and filtering.',
-      'Managed API data fetching, caching and query invalidation with TanStack Query.',
-      'Built forms with complex validation using React Hook Form and Zod.',
       'Implemented TOTP (Google Authenticator) and OTP login flows together with the backend team.',
       'Improved performance using code splitting, lazy loading, debouncing, throttling and database indexing.',
+      'Built Arabic RTL layouts, dark theme, breadcrumbs and configuration-based translation.',
+      'Managed API data fetching, caching and query invalidation with TanStack Query.',
+      'Built forms with complex validation using React Hook Form and Zod.',
       'Built Laravel Blade screens with AJAX validation and Grid.js server-side search and pagination.',
       'Work in a monorepo; write tests that run in the Jenkins CI/CD pipeline.',
       'Gained hands-on exposure to Dockerfiles, Docker Compose, Nginx and serving images through a CDN.',
@@ -32,6 +35,7 @@ export const experiences = [
     company: 'Trioplus Technology Pvt. Ltd',
     role: 'Full Stack Developer',
     period: 'Feb 2024 – May 2025',
+    stack: ['Docker', 'Jenkins CI/CD'],
     highlights: [
       'Built MVPs from Figma prototypes and client specifications, and maintained existing codebases.',
       'Integrated the eSewa and Khalti payment gateways.',
@@ -43,6 +47,7 @@ export const experiences = [
     company: 'Trioplus Technology Pvt. Ltd',
     role: 'Intern',
     period: 'Apr 2023 – Jul 2023',
+    stack: ['Bootstrap', 'Tailwind CSS', 'jQuery', 'Postman'],
     highlights: [
       'Built responsive pages with media queries, Bootstrap and Tailwind CSS.',
       'Created MVC-pattern APIs and connected them to the frontend with AJAX/jQuery, testing with Postman.',

@@ -64,13 +64,13 @@ function brandColor(hex: string, background: number) {
 const DARK_SURFACE = 0.0086
 const LIGHT_SURFACE = 1
 
-export default function SkillIcon({ name }: { name: string }) {
+export default function SkillIcon({ name, className = 'w-7 h-7' }: { name: string; className?: string }) {
   const logo = logos[name]
 
   return (
     <svg
       viewBox="0 0 24 24"
-      className="skill-icon w-7 h-7 shrink-0"
+      className={`skill-icon shrink-0 ${className}`}
       style={
         logo &&
         ({

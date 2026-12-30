@@ -36,7 +36,7 @@
   html {
     font-size: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 7rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -117,8 +117,34 @@
   }
   .skill:hover { color: var(--text-primary); }
   .skill-icon { transition: color 0.2s; }
-  .skill:hover .skill-icon { color: var(--brand-dark, var(--text-primary)); }
-  [data-theme="light"] .skill:hover .skill-icon { color: var(--brand-light, var(--text-primary)); }
+  .skill:hover .skill-icon,
+  .tag:hover .skill-icon { color: var(--brand-dark, var(--text-primary)); }
+  [data-theme="light"] .skill:hover .skill-icon,
+  [data-theme="light"] .tag:hover .skill-icon { color: var(--brand-light, var(--text-primary)); }
+
+  .timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 1.875rem;
+    width: 0.9375rem;
+    height: 0.9375rem;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 2px solid var(--text-secondary);
+  }
+  .timeline-dot-current {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-primary) 25%, transparent);
+  }
+
+  .collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+  .collapse-open { grid-template-rows: 1fr; }
+  .collapse > * { overflow: hidden; min-height: 0; }
 
   .btn {
     display: inline-flex;
@@ -155,19 +181,55 @@
     text-decoration-color: var(--accent-primary);
   }
 
+  .nav-bar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0.375rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
   .nav-link {
-    padding: 0.25rem 0;
+    position: relative;
+    padding: 0.375rem 0.5rem;
+    border-radius: 999px;
     font-size: 0.875rem;
     font-weight: 500;
-    white-space: nowrap;
     color: var(--text-secondary);
-    border-bottom: 2px solid transparent;
     transition: color 0.15s;
   }
-  .nav-link:hover { color: var(--text-primary); }
-  .nav-link[aria-current="true"] {
-    color: var(--text-primary);
-    border-bottom-color: var(--accent-primary);
+  @media (min-width: 40rem) {
+    .nav-link { padding-inline: 0.875rem; }
+    .nav-bar .theme-switch { margin-left: 0.5rem; }
+  }
+  .nav-link:hover,
+  .nav-link[aria-current="true"] { color: var(--text-primary); }
+
+  /* Active marker: a soft pill with a short accent "lamp" on top */
+  .nav-lamp {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+  }
+  .nav-lamp::before {
+    content: '';
+    position: absolute;
+    top: -0.4375rem;
+    left: 50%;
+    width: 1.5rem;
+    height: 3px;
+    transform: translateX(-50%);
+    border-radius: 0 0 3px 3px;
+    background: var(--accent-primary);
+    box-shadow: 0 2px 8px var(--accent-primary);
   }
 
   .theme-switch {

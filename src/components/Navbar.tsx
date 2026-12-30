@@ -1,8 +1,18 @@
 import { useEffect, useState } from 'react'
+import { motion, MotionConfig } from 'framer-motion'
 import { personal } from '../data/portfolio'
 import type { Theme } from '../hooks/useTheme'
 
 const links = ['Experience', 'Projects', 'Skills', 'About', 'Contact']
+
+// Shown instead of the text labels on small screens
+const icons: Record<string, string> = {
+  Experience: 'M4 8h16v11H4zM9 8V5h6v3',
+  Projects: 'M3 6h6l2 2h10v11H3z',
+  Skills: 'M8 7l-5 5 5 5M16 7l5 5-5 5',
+  About: 'M12 4a4 4 0 100 8 4 4 0 000-8zM4 20c1-4 4-6 8-6s7 2 8 6',
+  Contact: 'M3 6h18v12H3zM3 7l9 6 9-6',
+}
 
 interface Props {
   theme: Theme
@@ -27,27 +37,34 @@ export default function Navbar({ theme, onToggle }: Props) {
   }, [])
 
   return (
-    <header
-      className="sticky top-0 z-10"
-      style={{ background: 'var(--bg-primary)', borderBottom: '1px solid var(--border-subtle)' }}
-    >
-      <nav className="max-w-4xl mx-auto px-6 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-        <a href="#top" className="font-heading font-bold text-lg mr-auto" aria-label={`${personal.name}, back to top`}>
-          MM
-        </a>
+    <header className="sticky top-0 z-10 px-3 py-3 pointer-events-none">
+      <MotionConfig reducedMotion="user">
+        <motion.nav layoutRoot className="nav-bar">
+          <a href="#top" className="font-heading font-bold px-2 sm:px-3" aria-label={`${personal.name}, back to top`}>
+            MM
+          </a>
 
-        <div className="order-last w-full flex justify-between gap-2 overflow-x-auto sm:order-none sm:w-auto sm:gap-5">
           {links.map((link) => (
             <a
               key={link}
               href={`#${link.toLowerCase()}`}
               className="nav-link"
+              aria-label={link}
               aria-current={active === link ? 'true' : undefined}
             >
-              {link}
+              {active === link && (
+                <motion.span
+                  layoutId="nav-lamp"
+                  className="nav-lamp"
+                  transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                />
+              )}
+              <svg viewBox="0 0 24 24" className="relative w-5 h-5 sm:hidden" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={icons[link]} />
+              </svg>
+              <span className="relative hidden sm:inline">{link}</span>
             </a>
           ))}
-        </div>
 
         <button
           type="button"
@@ -67,7 +84,8 @@ export default function Navbar({ theme, onToggle }: Props) {
             </svg>
           </span>
         </button>
-      </nav>
+        </motion.nav>
+      </MotionConfig>
     </header>
   )
 }
